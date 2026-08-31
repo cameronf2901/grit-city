@@ -1,0 +1,120 @@
+.signup {
+  padding: 130px 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.signup-grid {
+  display: grid;
+  grid-template-columns: 1fr 0.8fr;
+  gap: 90px;
+  align-items: end;
+}
+
+.signup-label {
+  display: block;
+  margin-bottom: 20px;
+
+  color: var(--acid);
+
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.signup-copy h2 {
+  font-size: clamp(3rem, 6vw, 6rem);
+  line-height: 0.92;
+  letter-spacing: -0.06em;
+}
+
+.signup-copy p {
+  max-width: 480px;
+
+  margin-top: 25px;
+
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.signup-form {
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+}
+
+.signup-form label {
+  display: block;
+
+  margin-bottom: 18px;
+
+  color: var(--muted);
+
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.signup-input-row {
+  display: flex;
+  border-bottom: 1px solid #555;
+}
+
+.signup-input-row input {
+  flex: 1;
+
+  padding: 16px 0;
+
+  border: 0;
+  outline: 0;
+
+  background: transparent;
+  color: var(--text);
+
+  font-size: 1.1rem;
+}
+
+.signup-input-row input::placeholder {
+  color: #555;
+}
+
+.signup-input-row button {
+  padding: 0 12px;
+
+  border: 0;
+
+  background: transparent;
+  color: var(--acid);
+
+  font-weight: 900;
+
+  cursor: pointer;
+
+  transition: transform 0.2s ease;
+}
+
+.signup-input-row button:hover {
+  transform: translateX(4px);
+}
+
+.signup-note {
+  display: block;
+
+  margin-top: 12px;
+
+  color: #555;
+
+  font-size: 0.7rem;
+}
+
+@media (max-width: 800px) {
+  .signup-grid {
+    grid-template-columns: 1fr;
+    gap: 55px;
+  }
+}
+
+@media (max-width: 500px) {
+  .signup {
+    padding: 90px 0;
+  }
+}

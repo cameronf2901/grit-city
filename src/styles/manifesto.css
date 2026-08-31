@@ -1,0 +1,262 @@
+.manifesto {
+  position: relative;
+  overflow: hidden;
+
+  padding: 150px 0;
+
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(255, 255, 255, 0.025),
+      transparent 45%
+    ),
+    var(--bg);
+
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+/* -------------------------
+   MOVING BACKGROUND TAPE
+------------------------- */
+
+.manifesto-tape {
+  position: absolute;
+  inset: 0;
+
+  z-index: 1;
+
+  pointer-events: none;
+
+  opacity: 0.09;
+}
+
+.tape {
+  position: absolute;
+
+  width: 180%;
+  left: -40%;
+
+  overflow: hidden;
+
+  background: var(--acid);
+  color: #050505;
+
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+
+  pointer-events: none;
+}
+
+.tape-one {
+  top: 43%;
+  transform: rotate(16deg);
+}
+
+.tape-two {
+  top: 47%;
+  transform: rotate(-16deg);
+}
+
+.tape-track {
+  display: flex;
+
+  width: max-content;
+
+  padding: 11px 0;
+
+  white-space: nowrap;
+
+  will-change: transform;
+}
+
+.tape-group {
+  flex-shrink: 0;
+}
+
+/* TOP TAPE — MOVES LEFT */
+
+.tape-track-one {
+  animation: tapeLoopLeft 18s linear infinite;
+}
+
+@keyframes tapeLoopLeft {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* BOTTOM TAPE — MOVES RIGHT */
+
+.tape-track-two {
+  animation: tapeLoopRight 20s linear infinite;
+}
+
+@keyframes tapeLoopRight {
+  from {
+    transform: translateX(-50%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* -------------------------
+   CONTENT
+------------------------- */
+
+.manifesto-content {
+  position: relative;
+
+  z-index: 2;
+}
+
+.manifesto-heading {
+  max-width: 900px;
+}
+
+.manifesto-label {
+  display: block;
+
+  margin-bottom: 22px;
+
+  color: var(--acid);
+
+  font-size: 0.7rem;
+  font-weight: 800;
+
+  letter-spacing: 0.14em;
+}
+
+.manifesto-heading h2 {
+  font-size: clamp(3rem, 7vw, 7rem);
+
+  line-height: 0.92;
+
+  letter-spacing: -0.065em;
+
+  font-weight: 700;
+}
+
+.manifesto-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 0;
+
+  margin-top: 100px;
+
+  border-top: 1px solid var(--line);
+}
+
+.manifesto-statement {
+  min-height: 190px;
+
+  padding: 25px 30px 20px 0;
+
+  border-right: 1px solid var(--line);
+}
+
+.manifesto-statement + .manifesto-statement {
+  padding-left: 30px;
+}
+
+.manifesto-statement:last-child {
+  border-right: 0;
+}
+
+.manifesto-statement span {
+  display: block;
+
+  margin-bottom: 35px;
+
+  color: var(--acid);
+
+  font-size: 0.7rem;
+  font-weight: 900;
+
+  letter-spacing: 0.1em;
+}
+
+.manifesto-statement p {
+  max-width: 330px;
+
+  color: #b3b3b3;
+
+  font-size: 0.95rem;
+
+  line-height: 1.7;
+}
+
+/* -------------------------
+   STAGGERED SCROLL REVEAL
+------------------------- */
+
+.manifesto-statement:nth-child(1) {
+  transition-delay: 0.05s;
+}
+
+.manifesto-statement:nth-child(2) {
+  transition-delay: 0.15s;
+}
+
+.manifesto-statement:nth-child(3) {
+  transition-delay: 0.25s;
+}
+
+/* -------------------------
+   REDUCED MOTION
+------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .tape-track-one,
+  .tape-track-two {
+    animation: none;
+  }
+}
+
+/* -------------------------
+   MOBILE
+------------------------- */
+
+@media (max-width: 750px) {
+  .manifesto {
+    padding: 100px 0;
+  }
+
+  .manifesto-grid {
+    grid-template-columns: 1fr;
+
+    margin-top: 65px;
+  }
+
+  .manifesto-statement,
+  .manifesto-statement + .manifesto-statement {
+    min-height: auto;
+
+    padding: 24px 0;
+
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .manifesto-statement span {
+    margin-bottom: 15px;
+  }
+
+  .manifesto-tape {
+    opacity: 0.06;
+  }
+
+  .tape {
+    width: 220%;
+    left: -60%;
+  }
+}

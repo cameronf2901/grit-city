@@ -1,0 +1,44 @@
+.navbar {
+  border-bottom: 2px solid var(--line);
+  padding: 16px 0;
+}
+
+.nav-inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+.brand {
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  font-size: 1.4rem;
+}
+
+nav {
+  display: flex;
+  gap: 26px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.nav-tag {
+  justify-self: end;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+@media (max-width: 700px) {
+  .nav-inner {
+    grid-template-columns: 1fr auto;
+  }
+
+  nav {
+    display: none;
+  }
+
+  .nav-tag {
+    display: none;
+  }
+}

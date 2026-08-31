@@ -1,0 +1,10 @@
+:root {
+  --bg: #090909;
+  --surface: #101010;
+  --text: #f2efe8;
+  --muted: #8a8a8a;
+  --acid: #c8ff00;
+  --line: #242424;
+
+  --max-width: 1280px;
+}
